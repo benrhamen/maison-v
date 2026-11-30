@@ -27,6 +27,10 @@ input:focus{border-color:#f1d98a}
 input::placeholder{color:#7d8f6f;font-style:italic}
 button{display:block;width:100%;font:inherit;font-size:19px;letter-spacing:.04em;text-transform:none;padding:12px;margin-top:8px;cursor:pointer;border-radius:0;background:transparent;color:#e9d9a6;border:1px solid #c9a24a}
 .err{color:#ff9d8a;font-size:14px;min-height:18px;margin:-2px 0 0;font-style:italic}
+.em{display:inline-block;margin-top:8px;font-size:13px;color:#c9a24a;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.emrow{display:flex;gap:6px;margin-top:8px}
+.emrow button{margin-top:0;padding:8px 2px;font-size:14px;letter-spacing:0}
+.emrow[hidden]{display:none}
 .fine{font-size:11px;color:#8fa386;margin-top:10px;font-style:italic}
 @media (max-height:700px){h1{font-size:36px}.rule{margin:10px 0}button{padding:10px}}
 </style>
@@ -47,6 +51,12 @@ button{display:block;width:100%;font:inherit;font-size:19px;letter-spacing:.04em
   <button class="maybe" data-r="maybe">Tentative</button>
   <button class="no" data-r="no">Not attending</button>
   <div class="fine">Opens WhatsApp with your reply ready to send.</div>
+  <a href="#" id="emlink" class="em">No WhatsApp? Reply by email</a>
+  <div id="emrow" class="emrow" hidden>
+    <button type="button" data-e="yes">Attending</button>
+    <button type="button" data-e="maybe">Tentative</button>
+    <button type="button" data-e="no">Not attending</button>
+  </div>
 </div></main>
 <script>
 (function(){
@@ -59,12 +69,26 @@ button{display:block;width:100%;font:inherit;font-size:19px;letter-spacing:.04em
     if(r==="maybe")return names+": Tentative, I'll need to reconfirm later";
     return names+": Not attending";
   }
-  document.querySelectorAll("button").forEach(function(btn){
+  document.querySelectorAll("button[data-r]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var a=clean(n1.value),b=clean(n2.value);
       if(!a){err.textContent="Please enter your name.";n1.focus();return;}
       err.textContent="";
       var url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg(btn.getAttribute("data-r"),a,b));
+      window.location.href=url;
+    });
+  });
+  var EMAIL="benjamin.chuard@gmail.com";
+  document.getElementById("emlink").addEventListener("click",function(e){
+    e.preventDefault();
+    var row=document.getElementById("emrow");row.hidden=!row.hidden;
+  });
+  document.querySelectorAll("button[data-e]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var a=clean(n1.value),b=clean(n2.value);
+      if(!a){err.textContent="Please enter your name.";n1.focus();return;}
+      err.textContent="";
+      var url="mailto:"+EMAIL+"?subject="+encodeURIComponent("Vicki's 40th RSVP")+"&body="+encodeURIComponent(msg(btn.getAttribute("data-e"),a,b));
       window.location.href=url;
     });
   });
