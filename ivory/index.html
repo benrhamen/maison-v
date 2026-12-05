@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vicki's 40th · RSVP</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffaf4">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#fffaf4;color:#211d18;font-family:"Bodoni 72","Didot","Playfair Display","Prata",Georgia,"Times New Roman",serif;display:flex;justify-content:center;align-items:flex-start;min-height:100dvh;padding:0}
+.wrap{width:100%;max-width:420px;text-align:center}
+.hdr{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 96%,transparent);mask-image:linear-gradient(#000 96%,transparent)}
+.form{padding:2px 20px 28px;margin-top:-4px}
+.fan{display:block;width:176px;margin:0 auto 6px}
+.sub{font-size:40px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;color:#211d18;font-weight:500}
+.sub sup{font-size:.42em;letter-spacing:0;text-transform:lowercase;vertical-align:super;line-height:0}
+.tag{font-family:"Futura","Avenir Next","Century Gothic",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#8a6d2a;margin-top:10px}
+.when{font-size:16px;margin-top:10px;line-height:1.4;color:#211d18}
+.rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}
+.rule:before,.rule:after{content:"";height:1px;width:72px;background:#b48b3c}
+.rule i{width:8px;height:8px;background:#b48b3c;transform:rotate(45deg)}
+label{display:block;text-align:left;font-family:"Futura","Avenir Next","Century Gothic",Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8a6d2a;margin:0 0 4px}
+input{width:100%;background:#fffdf9;border:1px solid #c9a75a;color:#211d18;font:inherit;font-size:18px;padding:9px 12px;margin-bottom:9px;border-radius:0;outline:none}
+input:focus{border-color:#8a6d2a}
+input::placeholder{color:#a89e8f;font-style:italic}
+button{display:block;width:100%;font:inherit;font-size:19px;letter-spacing:.04em;padding:10px;margin-top:8px;cursor:pointer;border-radius:0;background:rgba(255,255,255,.5);color:#211d18;border:1px solid #a8842f}
+.err{color:#b3402e;font-size:14px;min-height:16px;margin:-2px 0 0;font-style:italic}
+.fine{font-size:11px;color:#8b8578;margin-top:9px;font-style:italic}
+.em{display:inline-block;margin-top:6px;font-size:13px;color:#8a6d2a;text-decoration:underline;text-underline-offset:3px}
+.emrow{display:flex;gap:6px;margin-top:8px}
+.emrow button{margin-top:0;padding:8px 2px;font-size:14px;letter-spacing:0}
+.emrow[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="hdr" alt="You are invited to Vicki's 40th Birthday. Casino Cocktail Party. Saturday, February 20, 2027, 7:30 PM. The Magistracy, Tai Kwun G/F Block 9." width="1135" height="1600" src="invite.jpg">
+  <div class="form">
+  <label for="n1">Your name</label>
+  <input id="n1" type="text" autocomplete="off" placeholder="Name" maxlength="60">
+  <label for="n2">Partner's name (optional)</label>
+  <input id="n2" type="text" autocomplete="off" placeholder="Name" maxlength="60">
+  <div class="err" id="err" role="alert"></div>
+  <button data-r="yes">Attending</button>
+  <button data-r="maybe">Tentative</button>
+  <button data-r="no">Not attending</button>
+  <div class="fine">Opens WhatsApp with your reply ready to send.</div>
+  <a href="#" id="emlink" class="em">No WhatsApp? Reply by email</a>
+  <div id="emrow" class="emrow" hidden>
+    <button type="button" data-e="yes">Attending</button>
+    <button type="button" data-e="maybe">Tentative</button>
+    <button type="button" data-e="no">Not attending</button>
+  </div>
+  </div>
+</main>
+<script>
+(function(){
+  var PHONE="85294292007";
+  var n1=document.getElementById("n1"),n2=document.getElementById("n2"),err=document.getElementById("err");
+  function clean(s){return s.replace(/\s+/g," ").trim();}
+  function msg(r,a,b){
+    var names=b?a+" & "+b:a;
+    if(r==="yes")return names+": Attending!";
+    if(r==="maybe")return names+": Tentative, I'll need to reconfirm later";
+    return names+": Not attending";
+  }
+  document.querySelectorAll("button[data-r]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var a=clean(n1.value),b=clean(n2.value);
+      if(!a){err.textContent="Please enter your name.";n1.focus();return;}
+      err.textContent="";
+      var url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg(btn.getAttribute("data-r"),a,b));
+      window.location.href=url;
+    });
+  });
+  var EMAIL="benjamin.chuard@gmail.com";
+  document.getElementById("emlink").addEventListener("click",function(e){
+    e.preventDefault();
+    var row=document.getElementById("emrow");row.hidden=!row.hidden;
+  });
+  document.querySelectorAll("button[data-e]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var a=clean(n1.value),b=clean(n2.value);
+      if(!a){err.textContent="Please enter your name.";n1.focus();return;}
+      err.textContent="";
+      var url="mailto:"+EMAIL+"?subject="+encodeURIComponent("Vicki's 40th RSVP")+"&body="+encodeURIComponent(msg(btn.getAttribute("data-e"),a,b));
+      window.location.href=url;
+    });
+  });
+})();
+</script>
+</body>
+</html>
