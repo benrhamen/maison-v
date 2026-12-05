@@ -43,15 +43,13 @@ button{display:block;width:100%;font:inherit;font-size:19px;letter-spacing:.04em
   <label for="n2">Partner's name (optional)</label>
   <input id="n2" type="text" autocomplete="off" placeholder="Name" maxlength="60">
   <div class="err" id="err" role="alert"></div>
-  <button data-r="yes">Attending</button>
-  <button data-r="maybe">Tentative</button>
-  <button data-r="no">Not attending</button>
+  <button data-r="yes">Attending Vicki’s 40th!</button>
+  <button data-r="no">Not attending Vicki’s 40th</button>
   <div class="fine">Opens WhatsApp with your reply ready to send.</div>
   <a href="#" id="emlink" class="em">No WhatsApp? Reply by email</a>
   <div id="emrow" class="emrow" hidden>
-    <button type="button" data-e="yes">Attending</button>
-    <button type="button" data-e="maybe">Tentative</button>
-    <button type="button" data-e="no">Not attending</button>
+    <button type="button" data-e="yes">Attending Vicki’s 40th!</button>
+    <button type="button" data-e="no">Not attending Vicki’s 40th</button>
   </div>
   </div>
 </main>
@@ -62,9 +60,8 @@ button{display:block;width:100%;font:inherit;font-size:19px;letter-spacing:.04em
   function clean(s){return s.replace(/\s+/g," ").trim();}
   function msg(r,a,b){
     var names=b?a+" & "+b:a;
-    if(r==="yes")return names+": Attending!";
-    if(r==="maybe")return names+": Tentative, I'll need to reconfirm later";
-    return names+": Not attending";
+    if(r==="yes")return names+": Attending Vicki's 40th!";
+    return names+": Not attending Vicki's 40th";
   }
   document.querySelectorAll("button[data-r]").forEach(function(btn){
     btn.addEventListener("click",function(){
